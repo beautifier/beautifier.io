@@ -3,30 +3,31 @@
 
 name: Release new version
 
-permissions:
-  id-token: write  # Required for OIDC
-  contents: read
-
 on:
   milestone:
     types: [closed]
 
-
 jobs:
   publish:
+    environment:
+      name: production
+      deployment: false
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # Required for OIDC
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org/
           package-manager-cache: false  # never use caching in release builds
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: 3.14
       - name: Set git user
